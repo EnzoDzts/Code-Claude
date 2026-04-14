@@ -1,24 +1,12 @@
-# issuebot
+# Bot Project
 
-A bot that automatically handles GitHub issues by reading them, implementing fixes, and committing changes.
+A bot project that can be configured and run to perform automated tasks.
 
-## How to run
+## Description
 
-```sh
-# Install dependencies (if any)
-npm install
+This project contains a configurable bot that can be customized via a prompt file (`.bot-prompt.md`) to define its behavior and purpose.
 
-# Start the bot
-npm start
-```
+## How to Run the Bot
 
-## Configuration
-
-The bot is configured via environment variables:
-
-| Variable | Description |
-|----------|-------------|
-| `GITHUB_TOKEN` | Personal access token with repo permissions |
-| `GITHUB_REPO` | Target repository in `owner/repo` format |
-
-Set these in a `.env` file or export them in your shell before running.
+1. Clone the repository:
+   
