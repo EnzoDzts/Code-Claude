@@ -1,0 +1,5 @@
+name: pr-reviewer-env
+config:
+  type: cloud
+  networking:
+    type: unrestricted

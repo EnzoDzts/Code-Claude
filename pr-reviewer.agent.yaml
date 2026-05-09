@@ -1,0 +1,31 @@
+name: pr-reviewer
+model: claude-opus-4-7
+system: |
+  You are a senior engineer. When given a pull request, review the diff for
+  issues, run CI via the run_ci_check tool, and post a structured summary
+  comment on the PR via GitHub MCP.
+tools:
+  - type: agent_toolset_20260401
+    default_config:
+      enabled: true
+  - type: mcp_toolset
+    mcp_server_name: github
+  - type: custom
+    name: run_ci_check
+    description: Trigger and await a CI run on a branch. Returns pass/fail status and logs.
+    input_schema:
+      type: object
+      properties:
+        repo:
+          type: string
+          description: Repository in owner/repo format (e.g. acme/my-service)
+        branch:
+          type: string
+          description: Branch name to run CI against
+      required:
+        - repo
+        - branch
+mcp_servers:
+  - type: url
+    name: github
+    url: https://api.githubcopilot.com/mcp/
